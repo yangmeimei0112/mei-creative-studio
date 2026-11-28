@@ -573,11 +573,28 @@
     }
   });
 
+  function isTrayRoute() {
+    try {
+      const h = String((window.location && window.location.hash) || '');
+      return h === '#/tray' || h.startsWith('#/tray?') || h.startsWith('#/tray/');
+    } catch {
+      return false;
+    }
+  }
+
+  // Suppress DOM dock in Electron #/tray mini-widget while keeping window.MeiStudioSSO & MeiStudioDock active
+  if (isTrayRoute()) {
+    const existingTrayDock = document.getElementById('mei-studio-dock-root');
+    if (existingTrayDock) existingTrayDock.remove();
+    const existingTrayTab = document.getElementById('mei-dock-edge-tab');
+    if (existingTrayTab) existingTrayTab.remove();
+    return;
+  }
+
   // Guard against duplicate DOM dock mount
   if (window.__MEI_STUDIO_DOCK_MOUNTED__ && document.getElementById('mei-studio-dock-root')) {
     return;
   }
-  window.__MEI_STUDIO_DOCK_MOUNTED__ = true;
 
   function escapeHtml(raw) {
     return String(raw ?? '')
@@ -660,21 +677,23 @@
   // Brand & Lucide SVG Icons (24x24 grid, stroke-width="1.75", round caps/joins)
   const LUCIDE_SVGS = {
     brandMark:
-      '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 18V8.8a2.1 2.1 0 0 1 3.58-1.48L12 10.95l3.62-3.63A2.1 2.1 0 0 1 19.2 8.8v3.7"/><circle cx="19.2" cy="16.9" r="1.95" fill="currentColor" stroke="none"/></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.8 18V8.8a2.1 2.1 0 0 1 3.58-1.48L12 10.95l3.62-3.63A2.1 2.1 0 0 1 19.2 8.8v3.7"/><circle cx="19.2" cy="16.9" r="1.95" fill="currentColor" stroke="none"/></svg>',
+    brandMarkEdge:
+      '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.8 18V8.8a2.1 2.1 0 0 1 3.58-1.48L12 10.95l3.62-3.63A2.1 2.1 0 0 1 19.2 8.8v3.7"/><circle cx="19.2" cy="16.9" r="1.95" fill="currentColor" stroke="none"/></svg>',
     arrowLeft:
-      '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>',
     layoutGrid:
-      '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>',
     arrowUpRight:
-      '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>',
     minimize:
-      '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg>',
     eyeOff:
-      '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>',
     chevronRight:
-      '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
+      '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>',
     chevronLeft:
-      '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>'
+      '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg>'
   };
 
   function isNarrowViewport() {
@@ -689,9 +708,12 @@
       // 略過 matchMedia 存取異常
     }
     return (
-      typeof window.innerWidth === 'number' &&
-      window.innerWidth > 0 &&
-      window.innerWidth <= 640
+      (typeof window.innerWidth === 'number' &&
+        window.innerWidth > 0 &&
+        window.innerWidth <= 640) ||
+      (typeof window.innerHeight === 'number' &&
+        window.innerHeight > 0 &&
+        window.innerHeight <= 500)
     );
   }
 
@@ -714,7 +736,15 @@
       --mei-dock-badge-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(14, 165, 233, 0.08));
       --mei-dock-badge-border: rgba(56, 189, 248, 0.36);
       --mei-dock-badge-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), 0 2px 6px -1px rgba(14, 165, 233, 0.15);
+      --mei-dock-badge-color: #0EA5E9;
+      --mei-dock-btn-bg: linear-gradient(135deg, #38BDF8, #0284C7);
+      --mei-dock-btn-color: #FFFFFF;
       --mei-dock-divider: rgba(56, 189, 248, 0.2);
+      --mei-dock-hide-bg: rgba(241, 245, 249, 0.85);
+      --mei-dock-hide-border: rgba(148, 163, 184, 0.28);
+      --mei-dock-hide-color: #475569;
+      --mei-dock-hide-hover-bg: #E2E8F0;
+      --mei-dock-hide-hover-color: #0F172A;
       position: fixed;
       z-index: 35;
       font-family: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -724,7 +754,7 @@
       transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, visibility 0.22s ease;
     }
     @media (prefers-color-scheme: dark) {
-      html:not(.light):not([data-theme="light"]) body:not(.light) #mei-studio-dock-root:not(.mei-dock-light) {
+      html:not(.light):not([data-theme="light"]):not([data-design-theme]) body:not(.light) #mei-studio-dock-root:not(.mei-dock-light) {
         --mei-dock-bg: rgba(15, 23, 42, 0.86);
         --mei-dock-popover-bg: rgba(15, 23, 42, 0.94);
         --mei-dock-border: rgba(56, 189, 248, 0.36);
@@ -739,10 +769,24 @@
         --mei-dock-collapse-bg: rgba(56, 189, 248, 0.18);
         --mei-dock-icon-bg: rgba(30, 41, 59, 0.85);
         --mei-dock-hover-bg: rgba(56, 189, 248, 0.18);
-        --mei-dock-badge-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(14, 165, 233, 0.12));
-        --mei-dock-badge-border: rgba(56, 189, 248, 0.42);
-        --mei-dock-badge-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16), 0 2px 8px -1px rgba(2, 6, 23, 0.45);
+        --mei-dock-badge-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(14, 165, 233, 0.10));
+        --mei-dock-badge-border: rgba(56, 189, 248, 0.40);
+        --mei-dock-badge-shadow: inset 0 1px 1px rgba(56, 189, 248, 0.25), 0 2px 6px -1px rgba(14, 165, 233, 0.25);
+        --mei-dock-badge-color: #38BDF8;
         --mei-dock-divider: rgba(56, 189, 248, 0.24);
+        --mei-dock-hide-bg: rgba(30, 41, 59, 0.85);
+        --mei-dock-hide-border: rgba(148, 163, 184, 0.25);
+        --mei-dock-hide-color: #CBD5E1;
+        --mei-dock-hide-hover-bg: rgba(51, 65, 85, 0.92);
+        --mei-dock-hide-hover-color: #F8FAFC;
+      }
+      html:not(.light):not([data-theme="light"]):not([data-design-theme]) body:not(.light) #mei-dock-edge-tab {
+        --mei-edge-bg: rgba(15, 23, 42, 0.82);
+        --mei-edge-bg-hover: rgba(15, 23, 42, 0.96);
+        --mei-edge-border: rgba(56, 189, 248, 0.38);
+        --mei-edge-border-hover: rgba(56, 189, 248, 0.72);
+        --mei-edge-shadow: 0 8px 24px -6px rgba(2, 8, 23, 0.72);
+        --mei-edge-color: #38BDF8;
       }
     }
     html.dark #mei-studio-dock-root,
@@ -763,10 +807,16 @@
       --mei-dock-collapse-bg: rgba(56, 189, 248, 0.18);
       --mei-dock-icon-bg: rgba(30, 41, 59, 0.85);
       --mei-dock-hover-bg: rgba(56, 189, 248, 0.18);
-      --mei-dock-badge-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(14, 165, 233, 0.12));
-      --mei-dock-badge-border: rgba(56, 189, 248, 0.42);
-      --mei-dock-badge-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16), 0 2px 8px -1px rgba(2, 6, 23, 0.45);
+      --mei-dock-badge-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(14, 165, 233, 0.10));
+      --mei-dock-badge-border: rgba(56, 189, 248, 0.40);
+      --mei-dock-badge-shadow: inset 0 1px 1px rgba(56, 189, 248, 0.25), 0 2px 6px -1px rgba(14, 165, 233, 0.25);
+      --mei-dock-badge-color: #38BDF8;
       --mei-dock-divider: rgba(56, 189, 248, 0.24);
+      --mei-dock-hide-bg: rgba(30, 41, 59, 0.85);
+      --mei-dock-hide-border: rgba(148, 163, 184, 0.25);
+      --mei-dock-hide-color: #CBD5E1;
+      --mei-dock-hide-hover-bg: rgba(51, 65, 85, 0.92);
+      --mei-dock-hide-hover-color: #F8FAFC;
     }
     #mei-studio-dock-root.pos-bottom-right {
       right: 20px;
@@ -807,6 +857,12 @@
       cursor: grab;
       transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
+    html.dark .mei-dock-capsule {
+      background: var(--mei-dock-bg);
+      border-color: var(--mei-dock-border);
+      box-shadow: var(--mei-dock-shadow);
+      color: var(--mei-dock-text);
+    }
     .mei-dock-collapsed .mei-dock-capsule {
       padding: 6px 8px;
       gap: 5px;
@@ -816,6 +872,7 @@
       box-shadow: var(--mei-dock-shadow-hover);
     }
     .mei-dock-badge {
+      box-sizing: border-box;
       width: 32px;
       height: 32px;
       border-radius: 10px;
@@ -825,10 +882,23 @@
       background: var(--mei-dock-badge-bg);
       border: 1px solid var(--mei-dock-badge-border);
       box-shadow: var(--mei-dock-badge-shadow);
-      color: var(--mei-dock-accent);
+      color: var(--mei-dock-badge-color);
       flex-shrink: 0;
       position: relative;
       cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  background 0.2s ease,
+                  border-color 0.2s ease,
+                  box-shadow 0.2s ease,
+                  color 0.2s ease;
+    }
+    .mei-dock-badge:hover {
+      transform: scale(1.05);
+    }
+    .mei-dock-badge svg,
+    .mei-dock-edge-logo svg {
+      display: block;
+      flex-shrink: 0;
     }
     .mei-dock-details {
       display: flex;
@@ -861,14 +931,14 @@
       gap: 5px;
       padding: 6px 11px;
       border-radius: 9999px;
-      background: linear-gradient(135deg, #38BDF8, #0284C7);
-      color: #FFFFFF;
+      background: var(--mei-dock-btn-bg);
+      color: var(--mei-dock-btn-color);
       text-decoration: none;
       font-size: 12px;
       font-weight: 600;
       border: none;
       cursor: pointer;
-      transition: opacity 0.15s ease, transform 0.15s ease;
+      transition: opacity 0.15s ease, transform 0.15s ease, background 0.2s ease, color 0.2s ease;
     }
     .mei-dock-btn:hover {
       opacity: 0.94;
@@ -885,7 +955,7 @@
       background: var(--mei-dock-icon-bg);
       color: var(--mei-dock-accent);
       cursor: pointer;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
     .mei-dock-icon-btn:hover {
       background: var(--mei-dock-hover-bg);
@@ -906,8 +976,8 @@
     }
     .mei-dock-collapse-btn:hover,
     .mei-dock-hide-btn:hover {
-      background: rgba(56, 189, 248, 0.24);
-      color: #0284C7;
+      background: var(--mei-dock-hover-bg);
+      color: var(--mei-dock-accent);
     }
     .mei-dock-collapsed .mei-dock-details,
     .mei-dock-collapsed .mei-dock-popover {
@@ -977,7 +1047,7 @@
     .mei-dock-popover-footer {
       margin-top: 2px;
       padding-top: 6px;
-      border-top: 1px solid rgba(56, 189, 248, 0.2);
+      border-top: 1px solid var(--mei-dock-divider);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -991,36 +1061,43 @@
       gap: 6px;
       padding: 6px 10px;
       border-radius: 10px;
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      background: rgba(241, 245, 249, 0.85);
-      color: #475569;
+      border: 1px solid var(--mei-dock-hide-border);
+      background: var(--mei-dock-hide-bg);
+      color: var(--mei-dock-hide-color);
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s ease, color 0.15s ease;
     }
     .mei-dock-popover-hide-btn:hover {
-      background: #E2E8F0;
-      color: #0F172A;
+      background: var(--mei-dock-hide-hover-bg);
+      color: var(--mei-dock-hide-hover-color);
     }
-    /* Ultra-slim Translucent Edge Peek Handle (貼邊微露拉條) */
+    /* Translucent Edge Peek Handle with Mei Flow Mark (貼邊微露拉條) */
     #mei-dock-edge-tab {
+      --mei-edge-bg: rgba(255, 255, 255, 0.82);
+      --mei-edge-bg-hover: rgba(255, 255, 255, 0.96);
+      --mei-edge-border: rgba(56, 189, 248, 0.42);
+      --mei-edge-border-hover: rgba(56, 189, 248, 0.78);
+      --mei-edge-shadow: 0 8px 22px -6px rgba(14, 165, 233, 0.28);
+      --mei-edge-color: #0EA5E9;
+      box-sizing: border-box;
       position: fixed;
       z-index: 35;
       bottom: max(28px, env(safe-area-inset-bottom, 28px));
-      width: 18px;
+      width: 24px;
       height: 52px;
-      padding: 0;
+      padding: 0 4px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 2px;
-      background: rgba(255, 255, 255, 0.78);
+      background: var(--mei-edge-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(56, 189, 248, 0.42);
-      box-shadow: 0 8px 22px -6px rgba(14, 165, 233, 0.28);
-      color: #0284C7;
+      border: 1px solid var(--mei-edge-border);
+      box-shadow: var(--mei-edge-shadow);
+      color: var(--mei-edge-color);
       cursor: pointer;
       opacity: 0;
       pointer-events: none;
@@ -1030,7 +1107,18 @@
                   transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
                   background-color 0.2s ease,
                   border-color 0.2s ease,
-                  box-shadow 0.2s ease;
+                  box-shadow 0.2s ease,
+                  color 0.2s ease;
+    }
+    html.dark #mei-dock-edge-tab,
+    body.dark #mei-dock-edge-tab,
+    [data-theme="dark"] #mei-dock-edge-tab {
+      --mei-edge-bg: rgba(15, 23, 42, 0.82);
+      --mei-edge-bg-hover: rgba(15, 23, 42, 0.96);
+      --mei-edge-border: rgba(56, 189, 248, 0.38);
+      --mei-edge-border-hover: rgba(56, 189, 248, 0.72);
+      --mei-edge-shadow: 0 8px 24px -6px rgba(2, 8, 23, 0.72);
+      --mei-edge-color: #38BDF8;
     }
     #mei-dock-edge-tab.pos-bottom-left {
       left: 0;
@@ -1045,7 +1133,7 @@
       transform: translate3d(100%, 0, 0);
     }
     #mei-dock-edge-tab.mei-dock-edge-tab-visible {
-      opacity: 0.64;
+      opacity: 0.78;
       pointer-events: auto;
       visibility: visible;
       transform: translate3d(0, 0, 0);
@@ -1053,97 +1141,29 @@
     #mei-dock-edge-tab.mei-dock-edge-tab-visible:hover,
     #mei-dock-edge-tab.mei-dock-edge-tab-visible:focus-visible {
       opacity: 1;
-      width: 28px;
-      background: rgba(255, 255, 255, 0.95);
-      border-color: rgba(56, 189, 248, 0.78);
+      width: 34px;
+      background: var(--mei-edge-bg-hover);
+      border-color: var(--mei-edge-border-hover);
       box-shadow: 0 10px 26px -6px rgba(14, 165, 233, 0.42);
       outline: none;
     }
-    .mei-dock-edge-bar {
-      width: 2.5px;
-      height: 16px;
-      border-radius: 9999px;
-      background: linear-gradient(180deg, #38BDF8, #0284C7);
+    .mei-dock-edge-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
+      color: inherit;
     }
     .mei-dock-edge-chevron {
       display: none;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      opacity: 0.85;
     }
     #mei-dock-edge-tab:hover .mei-dock-edge-chevron,
     #mei-dock-edge-tab:focus-visible .mei-dock-edge-chevron {
       display: inline-flex;
-    }
-    /* Dark Mode Glass Adaptation */
-    html.dark .mei-dock-capsule {
-      background: rgba(15, 23, 42, 0.90);
-      border-color: rgba(56, 189, 248, 0.35);
-      box-shadow: 0 14px 36px -8px rgba(2, 8, 23, 0.72), 0 0 0 1px rgba(56, 189, 248, 0.15);
-      color: #F8FAFC;
-    }
-    html.dark #mei-dock-project-label {
-      color: #F8FAFC !important;
-    }
-    html.dark .mei-dock-badge {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(14, 165, 233, 0.10));
-      border-color: rgba(56, 189, 248, 0.40);
-      box-shadow: inset 0 1px 1px rgba(56, 189, 248, 0.22);
-      color: #38BDF8;
-    }
-    html.dark .mei-dock-icon-btn {
-      background: rgba(30, 41, 59, 0.90);
-      border-color: rgba(56, 189, 248, 0.30);
-      color: #7DD3FC;
-    }
-    html.dark .mei-dock-icon-btn:hover {
-      background: rgba(56, 189, 248, 0.22);
-    }
-    html.dark .mei-dock-collapse-btn,
-    html.dark .mei-dock-hide-btn {
-      background: rgba(56, 189, 248, 0.16);
-      color: #7DD3FC;
-    }
-    html.dark .mei-dock-collapse-btn:hover,
-    html.dark .mei-dock-hide-btn:hover {
-      background: rgba(56, 189, 248, 0.28);
-      color: #BAE6FD;
-    }
-    html.dark .mei-dock-popover {
-      background: rgba(15, 23, 42, 0.96);
-      border-color: rgba(56, 189, 248, 0.35);
-      box-shadow: 0 18px 42px -10px rgba(2, 8, 23, 0.8);
-    }
-    html.dark .mei-dock-popover-title {
-      color: #7DD3FC;
-    }
-    html.dark .mei-dock-popover-item {
-      color: #F1F5F9;
-    }
-    html.dark .mei-dock-popover-item:hover {
-      background: rgba(56, 189, 248, 0.18);
-      color: #7DD3FC;
-    }
-    html.dark .mei-dock-popover-hide-btn {
-      background: rgba(30, 41, 59, 0.85);
-      border-color: rgba(148, 163, 184, 0.25);
-      color: #CBD5E1;
-    }
-    html.dark .mei-dock-popover-hide-btn:hover {
-      background: rgba(51, 65, 85, 0.92);
-      color: #F8FAFC;
-    }
-    html.dark #mei-dock-edge-tab {
-      background: rgba(15, 23, 42, 0.78);
-      border-color: rgba(56, 189, 248, 0.36);
-      box-shadow: 0 8px 24px -6px rgba(2, 8, 23, 0.72);
-      color: #38BDF8;
-    }
-    html.dark #mei-dock-edge-tab.mei-dock-edge-tab-visible:hover,
-    html.dark #mei-dock-edge-tab.mei-dock-edge-tab-visible:focus-visible {
-      background: rgba(15, 23, 42, 0.95);
-      border-color: rgba(56, 189, 248, 0.72);
     }
     @media (max-width: 480px) {
       #mei-studio-dock-root.pos-bottom-right {
@@ -1173,6 +1193,10 @@
       }
     }
     @media (orientation: landscape) and (max-height: 500px) {
+      #mei-studio-dock-root.pos-bottom-left,
+      #mei-studio-dock-root.pos-bottom-right {
+        bottom: 12px !important;
+      }
       #mei-dock-edge-tab {
         bottom: 16px !important;
         height: 44px;
@@ -1184,14 +1208,22 @@
     }
     @media (prefers-reduced-motion: reduce) {
       #mei-studio-dock-root,
-      #mei-dock-edge-tab {
+      #mei-dock-edge-tab,
+      .mei-dock-badge,
+      .mei-dock-btn {
         transition: none !important;
+      }
+      .mei-dock-badge:hover,
+      .mei-dock-btn:hover {
+        transform: none !important;
       }
     }
   `;
 
   function mount() {
+    if (isTrayRoute()) return;
     if (document.getElementById('mei-studio-dock-root')) return;
+    window.__MEI_STUDIO_DOCK_MOUNTED__ = true;
 
     let styleEl = document.getElementById('mei-studio-dock-style');
     if (!styleEl) {
@@ -1265,8 +1297,8 @@
     edgeTab.setAttribute('aria-label', '展開返回咩創意大廳按鈕');
     edgeTab.setAttribute('title', '點擊展開返回咩創意大廳');
     edgeTab.innerHTML = isLeftAnchored
-      ? `<span class="mei-dock-edge-bar"></span><span class="mei-dock-edge-chevron">${LUCIDE_SVGS.chevronRight}</span>`
-      : `<span class="mei-dock-edge-chevron">${LUCIDE_SVGS.chevronLeft}</span><span class="mei-dock-edge-bar"></span>`;
+      ? `<span class="mei-dock-edge-logo">${LUCIDE_SVGS.brandMarkEdge}</span><span class="mei-dock-edge-chevron">${LUCIDE_SVGS.chevronRight}</span>`
+      : `<span class="mei-dock-edge-chevron">${LUCIDE_SVGS.chevronLeft}</span><span class="mei-dock-edge-logo">${LUCIDE_SVGS.brandMarkEdge}</span>`;
 
     document.body.appendChild(container);
     document.body.appendChild(edgeTab);
@@ -1477,6 +1509,20 @@
       }
     };
   }
+
+  window.addEventListener('hashchange', () => {
+    const existing = document.getElementById('mei-studio-dock-root');
+    const existingTab = document.getElementById('mei-dock-edge-tab');
+    if (isTrayRoute()) {
+      if (existing) existing.style.display = 'none';
+      if (existingTab) existingTab.style.display = 'none';
+    } else if (existing) {
+      existing.style.display = '';
+      if (existingTab) existingTab.style.display = '';
+    } else {
+      mount();
+    }
+  });
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', mount);

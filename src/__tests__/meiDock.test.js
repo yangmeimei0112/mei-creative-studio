@@ -333,6 +333,9 @@ describe('Milestone 3: Mei Studio Universal SSO SDK (mei-dock.js)', () => {
       const root = mountDock();
       const badgeSvg = root.querySelector('.mei-dock-badge svg');
       expect(badgeSvg).toBeInTheDocument();
+      expect(badgeSvg).toHaveAttribute('width', '16');
+      expect(badgeSvg).toHaveAttribute('height', '16');
+      expect(badgeSvg).toHaveAttribute('aria-hidden', 'true');
       expect(badgeSvg).toHaveAttribute('viewBox', '0 0 24 24');
       expect(badgeSvg).toHaveAttribute('stroke-width', '1.75');
       expect(badgeSvg).toHaveAttribute('stroke-linecap', 'round');
@@ -350,6 +353,24 @@ describe('Milestone 3: Mei Studio Universal SSO SDK (mei-dock.js)', () => {
       expect(circles[0]).toHaveAttribute('r', '1.95');
       expect(circles[0]).toHaveAttribute('fill', 'currentColor');
       expect(circles[0]).toHaveAttribute('stroke', 'none');
+
+      // Edge-hidden peek tab carries 14x14 frameless Mei Flow logo and 24px -> 34px hover sizing
+      const edgeTab = document.getElementById('mei-dock-edge-tab');
+      const edgeLogoSvg = edgeTab?.querySelector('.mei-dock-edge-logo svg');
+      expect(edgeLogoSvg).toBeInTheDocument();
+      expect(edgeLogoSvg).toHaveAttribute('width', '14');
+      expect(edgeLogoSvg).toHaveAttribute('height', '14');
+      expect(edgeLogoSvg?.querySelector('path')).toHaveAttribute('d', MEI_FLOW_M_PATH);
+      expect(edgeLogoSvg?.querySelector('circle')).toHaveAttribute('cx', '19.2');
+
+      // Primary return CTA keeps left arrow while badge gets StudioLogo glass hover scale(1.05)
+      const returnLinkSvg = root.querySelector('#mei-dock-return-link svg');
+      expect(returnLinkSvg?.innerHTML).toContain('m12 19-7-7 7-7');
+      const styleText = document.getElementById('mei-studio-dock-style')?.textContent || '';
+      expect(styleText).toContain('.mei-dock-badge:hover');
+      expect(styleText).toContain('transform: scale(1.05)');
+      expect(styleText).toContain('width: 24px;');
+      expect(styleText).toContain('width: 34px;');
     });
 
     it('sets container z-index to 35 (never 2147483640) so subproject z-40/z-50 modals stay above dock', () => {
