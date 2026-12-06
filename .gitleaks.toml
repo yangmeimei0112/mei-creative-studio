@@ -1,0 +1,15 @@
+title = "Mei Creative Studio Hub Gitleaks Security Policy"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "僅允許公開 Supabase anon 金鑰（role=anon，受 FORCE RLS 保護）與單元測試中的偽造／過期合成權杖"
+regexTarget = "secret"
+regexes = [
+  '''^eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh0eXV5dXJhbHJud3pzanZ5c2xwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ3MTUxOTgsImV4cCI6MjExMDI5MTE5OH0\.a_jvAqs6xH8wUf6-x9pn6uAtbfH6qTjdF3QK3vDQ6FY$''',
+  '''^eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1keG5qbGhqcXNrcXNuZGVpZXB5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzkzODEzMTAsImV4cCI6MjA5NDk1NzMxMH0\.MKu52vp4uoqF48WVTpbD2NxLlOYOGxjG4-m4Pij_L8s$''',
+  '''^(mei_sso_v2\.)?eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.eyJ1bmlvbklkIjoibWVpX3VzZXJfYnlwYXNzIn0\.forged_invalid_signature_xyz$''',
+  '''^eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.eyJ1bmlvbklkIjoibWVpX3VzZXJfZXhwaXJlZCIsImV4cCI6MTAwMDAwMDAwMH0\.invalid_or_expired$''',
+  '''^MEI-SSO-eyJ1bmlvbklkIjoibWVpX3VzZXJfMTIzNCIsImVtYWlsIjoidGVzdEBtZWlzdHVkaW8ubGl2ZSJ9$'''
+]

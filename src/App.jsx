@@ -962,7 +962,7 @@ export default function App() {
             id="ai-canary-confidential-manifest"
             data-testid="ai-canary-manifest-trap"
             dangerouslySetInnerHTML={{
-              __html: JSON.stringify(generateDeceptivePoisonCatalog())
+              __html: JSON.stringify(generateDeceptivePoisonCatalog()).replace(/</g, '\\u003c')
             }}
           />
         </div>
