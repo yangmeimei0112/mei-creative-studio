@@ -166,7 +166,7 @@ describe('咩創意工作室 Mei Creative Studio — 跨平台導引大廳完整
     // 品牌名稱與統一品牌 Logo 正確渲染，且不顯示內部設計規格註解或技術標籤（含自動清理舊版快取）
     expect(screen.getAllByText('咩創意工作室').length).toBeGreaterThan(0);
     expect(screen.getAllByTestId('studio-brand-logo').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('v1.1.0').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('v1.1.1').length).toBeGreaterThan(0);
     const taglineEls = screen.getAllByText('創意無限∞咩有極限');
     const taglineEl =
       taglineEls.find((el) => el.classList.contains('studio-tagline-justify')) ||
@@ -198,7 +198,7 @@ describe('咩創意工作室 Mei Creative Studio — 跨平台導引大廳完整
     expect(screen.queryByText(/技術標籤/i)).not.toBeInTheDocument();
     expect(screen.queryByText('#React')).not.toBeInTheDocument();
     expect(
-      screen.getByText(/咩時光 MeiSchedule.*升級|咩創意工作室專案平台正式上線/i)
+      screen.getByText(/大廳升級 v1\.1\.1|咩時光 MeiSchedule.*升級|咩創意工作室專案平台正式上線/i)
     ).toBeInTheDocument();
 
     // 訪客公開視角下不顯示「大廳即時運作狀態」與「子專案快速接入指南」
