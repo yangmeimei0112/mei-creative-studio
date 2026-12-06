@@ -693,6 +693,7 @@ export default function MemberPortalModal({
                   onRefresh={handleRefreshCaptcha}
                   value={regCaptchaAnswer}
                   onChange={setRegCaptchaAnswer}
+                  onEnterSubmit={handleRegister}
                   disabled={isSubmitting}
                 />
 

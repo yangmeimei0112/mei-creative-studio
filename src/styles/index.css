@@ -796,12 +796,27 @@ html.theme-transitioning .theme-stagger-footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body,
+  .portal-entrance-overlay,
+  .portal-cloud-left,
+  .portal-cloud-right,
+  .portal-center-core,
+  .bento-wave-reveal,
+  .intro-gathering .bento-wave-reveal,
+  .portal-aurora-ring-outer,
+  .portal-aurora-ring-inner,
+  .portal-progress-bar,
+  .status-pulse-ring::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
   .bento-wave-reveal,
   .intro-gathering .bento-wave-reveal,
   .portal-aurora-ring-outer,
   .portal-aurora-ring-inner,
   .portal-progress-bar {
-    animation: none !important;
     opacity: 1 !important;
     transform: none !important;
   }
@@ -825,10 +840,13 @@ html.theme-transitioning .theme-stagger-footer {
     animation-duration: 0.01ms !important;
   }
 
+  [data-testid="studio-toast"],
   .toast-spring-enter,
   .toast-slide-exit,
   .toast-content-fade {
     animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
     transform: none !important;
     opacity: 1 !important;
   }
@@ -967,8 +985,70 @@ html.theme-transitioning .theme-stagger-footer {
     padding: 1rem 1.25rem !important;
   }
 
+  .landscape-compact-palette-backdrop {
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+    align-items: center !important;
+  }
+
+  .landscape-compact-palette {
+    padding: 0 !important;
+    max-height: calc(100dvh - 1.5rem) !important;
+  }
+
+  .landscape-compact-chat {
+    bottom: 0.5rem !important;
+    top: auto !important;
+    max-height: calc(100dvh - 1rem) !important;
+    border-radius: 1.25rem !important;
+  }
+
+  .landscape-compact-chat-header {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+
+  .landscape-compact-chat-body {
+    min-height: 0 !important;
+    max-height: none !important;
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+
+  .landscape-compact-drawer-header {
+    padding-top: 0.45rem !important;
+    padding-bottom: 0.45rem !important;
+  }
+
+  .landscape-compact-drawer-toolbar {
+    padding-top: 0.35rem !important;
+    padding-bottom: 0.35rem !important;
+  }
+
+  .landscape-compact-drawer-body {
+    padding: 0.5rem 0.75rem !important;
+  }
+
+  .landscape-compact-drawer-hint {
+    margin-top: 0.35rem !important;
+  }
+
   .landscape-compact-sandbox {
-    min-height: 220px !important;
+    min-height: 180px !important;
+  }
+
+  .landscape-compact-frame-mobile {
+    width: auto !important;
+    height: calc(90dvh - 8.5rem) !important;
+    max-height: calc(90dvh - 8.5rem) !important;
+    aspect-ratio: 9 / 16 !important;
+  }
+
+  .landscape-compact-frame-foldable {
+    width: auto !important;
+    height: calc(90dvh - 8.5rem) !important;
+    max-height: calc(90dvh - 8.5rem) !important;
+    aspect-ratio: 4 / 3 !important;
   }
 }
 

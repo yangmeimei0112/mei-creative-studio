@@ -210,19 +210,19 @@ export default function CommandPalette({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-[max(3.5rem,env(safe-area-inset-top,3.5rem))] sm:pt-24 px-4 bg-slate-950/50 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[max(3.5rem,env(safe-area-inset-top,3.5rem))] sm:pt-24 pb-4 px-4 landscape-compact-palette-backdrop bg-slate-950/50 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label="全域極速搜尋與快捷命令列"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl bento-glass-card bg-white/95 dark:bg-slate-900/95 overflow-hidden shadow-2xl border border-sky-400/40"
+        className="w-full max-w-2xl max-h-[calc(100dvh-2rem)] flex flex-col landscape-compact-modal landscape-compact-palette bento-glass-card bg-white/95 dark:bg-slate-900/95 overflow-hidden shadow-2xl border border-sky-400/40"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={handleKeyDown}
       >
         {/* 搜尋輸入列 */}
-        <div className="px-4 py-3.5 border-b border-sky-400/20 flex items-center gap-3">
+        <div className="px-4 py-3.5 border-b border-sky-400/20 flex items-center gap-3 shrink-0">
           <LucideIcon name="search" size={19} className="text-sky-500" />
           <input
             ref={inputRef}
@@ -243,7 +243,7 @@ export default function CommandPalette({
         </div>
 
         {/* 搜尋結果列表 */}
-        <div className="max-h-[60vh] max-h-dvh-60 overflow-y-auto p-2 space-y-1">
+        <div className="flex-1 min-h-0 max-h-[60vh] max-h-dvh-60 overflow-y-auto p-2 space-y-1">
           {items.length === 0 ? (
             <div className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
               <div>查無符合的專案或指令</div>

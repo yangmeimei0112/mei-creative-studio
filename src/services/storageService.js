@@ -217,22 +217,36 @@ export function loadProjects() {
     null
   );
   if (Array.isArray(stored)) {
+    const isCorruptedChangelogEntry = (item) =>
+      typeof item?.id === 'string' &&
+      item.id.startsWith('pulse-') &&
+      (!item.url || item.url === '/demo-subproject.html') &&
+      typeof item.summary === 'string';
+
+    const hadCorruptedChangelog = stored.some(isCorruptedChangelogEntry);
     const cleaned = stored.filter(
-      (item) => item && !LEGACY_SAMPLE_IDS.has(item.id)
+      (item) =>
+        item &&
+        !LEGACY_SAMPLE_IDS.has(item.id) &&
+        !isCorruptedChangelogEntry(item)
     );
     if (cleaned.length !== stored.length) {
+      const healed =
+        hadCorruptedChangelog && cleaned.length === 0
+          ? [...DEFAULT_PROJECTS]
+          : cleaned;
       safeStorageSet(
         'localStorage',
         STORAGE_KEYS.PROJECTS,
-        JSON.stringify(cleaned)
+        JSON.stringify(healed)
       );
       syncToServerFile({
         studio: STUDIO_CONFIG.studioNameZh,
         updatedAt: new Date().toISOString(),
-        projects: cleaned,
+        projects: healed,
         changelog: loadChangelog()
       });
-      return cleaned;
+      return healed;
     }
     if (stored.length > 0) {
       const check = migrateLegacyProjects(stored);

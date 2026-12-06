@@ -198,16 +198,16 @@ describe('咩創意工作室 Mei Creative Studio — 跨平台導引大廳完整
     expect(screen.queryByText(/技術標籤/i)).not.toBeInTheDocument();
     expect(screen.queryByText('#React')).not.toBeInTheDocument();
     expect(
-      screen.getByText('咩創意工作室專案平台正式上線')
+      screen.getByText(/咩時光 MeiSchedule.*升級|咩創意工作室專案平台正式上線/i)
     ).toBeInTheDocument();
 
     // 訪客公開視角下不顯示「大廳即時運作狀態」與「子專案快速接入指南」
     expect(screen.queryByText('大廳即時運作狀態')).not.toBeInTheDocument();
     expect(screen.queryByText('子專案快速接入指南')).not.toBeInTheDocument();
 
-    // 預設已清空所有範例專案，大廳呈現友善無專案提示
-    expect(screen.getAllByText('目前尚無專案').length).toBeGreaterThan(0);
-    expect(screen.getByText('大廳目前尚無任何專案。')).toBeInTheDocument();
+    // HUB-P0-01：靜態預設目錄自動呈現正式工作室雙產品，不再誤落空或顯示假版本日誌卡片
+    expect(screen.getByTestId('project-card-mei-proj-schedule-v1')).toBeInTheDocument();
+    expect(screen.getByTestId('project-card-mei-proj-1794241030193')).toBeInTheDocument();
 
     // 點擊「管理員解鎖」
     const unlockBtns = screen.getAllByText('管理員解鎖');

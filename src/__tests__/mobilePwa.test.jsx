@@ -119,7 +119,7 @@ describe('咩創意工作室 Mei Creative Studio - 行動裝置比例與 PWA APP
       const fab = screen.getByTestId('admin-chat-fab');
       expect(fab.className).toContain('bottom-20');
       expect(fab.className).toContain('env(safe-area-inset-bottom');
-      expect(fab.className).toContain('sm:bottom-8');
+      expect(fab.className).toContain('md:bottom-8');
     });
 
     it('SAFE-04: AdminChatWidget 訊息輸入表單必須具備 safe-area-inset-bottom 避讓防止 Home Bar 遮擋', () => {

@@ -87,7 +87,7 @@ export default function HeaderHero({
     typeof filteredCount === 'number' ? filteredCount : visibleProjects.length;
 
   return (
-    <header className="w-full theme-stagger-hero">
+    <header className="relative z-20 w-full theme-stagger-hero">
       {/* 頂部毛玻璃導覽列 */}
       <div className="sticky top-0 z-30 border-b border-sky-400/20 bg-white/82 dark:bg-slate-950/82 backdrop-blur-xl transition-colors pt-[env(safe-area-inset-top,0px)]">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 mobile-header-bar narrow-compact-px flex items-center justify-between gap-1.5 sm:gap-3">
@@ -381,13 +381,13 @@ export default function HeaderHero({
         <div
           id="categories-bar"
           style={{ animationDelay: '130ms' }}
-          className="mt-6 bento-glass-card bento-wave-reveal p-4 sm:p-5 flex flex-col gap-3.5 theme-stagger-bento"
+          className={`relative ${isSortOpen ? 'z-30' : 'z-20'} mt-6 bento-glass-card bento-wave-reveal p-4 sm:p-5 flex flex-col gap-3.5 theme-stagger-bento`}
         >
           {/* 第一列：四大領域分類切換 + 關鍵字搜尋與排序 */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
             {/* 四大分類切換膠囊 */}
             <div
-              className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0 no-scrollbar"
+              className="flex items-center gap-2 overflow-x-auto md:overflow-visible md:flex-wrap xl:flex-nowrap xl:shrink-0 pb-1 md:pb-0 no-scrollbar"
               role="tablist"
               aria-label="專案領域分類"
             >
@@ -405,7 +405,7 @@ export default function HeaderHero({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => onSelectCategory(cat.id)}
-                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+                    className={`inline-flex items-center gap-1.5 sm:gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-all ${
                       isActive
                         ? 'btn-sky-primary shadow-none'
                         : 'bg-sky-50/75 dark:bg-slate-900/65 text-slate-600 dark:text-slate-300 border border-sky-400/20 hover:border-sky-400/50 hover:text-sky-700 dark:hover:text-sky-300'
@@ -428,8 +428,8 @@ export default function HeaderHero({
             </div>
 
             {/* 即時搜尋框 + 排序選單 */}
-            <div className="flex flex-col min-[420px]:flex-row sm:flex-nowrap items-stretch min-[420px]:items-center gap-2 sm:gap-2.5">
-              <div className="relative flex-1 sm:w-64">
+            <div className="flex flex-col min-[420px]:flex-row sm:flex-nowrap items-stretch min-[420px]:items-center gap-2 sm:gap-2.5 xl:shrink-0">
+              <div className="relative flex-1 sm:w-56 xl:w-56">
                 <LucideIcon
                   name="search"
                   size={15}

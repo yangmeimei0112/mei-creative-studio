@@ -182,22 +182,8 @@ export async function fetchCloudProjects(customClient = supabase) {
       return localList.map((item, idx) => normalizeProjectPayload(item, idx));
     }
 
-    if (typeof window !== 'undefined' && window.localStorage) {
-      try {
-        for (let i = 0; i < window.localStorage.length; i += 1) {
-          const key = window.localStorage.key(i);
-          if (!key) continue;
-          const raw = window.localStorage.getItem(key);
-          if (!raw || !raw.trim().startsWith('[')) continue;
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0 && typeof parsed[0] === 'object') {
-            return parsed.map((item, idx) => normalizeProjectPayload(item, idx));
-          }
-        }
-      } catch {
-        // Ignore storage scan errors
-      }
-    }
+    // 資安：僅信任專案專屬 Key（loadProjects 讀取 mei_studio_projects_v1），
+    // 嚴禁盲掃全部 localStorage Key，以免把版本日誌或第三方 JSON 陣列誤注入為專案卡片。
 
     if (Array.isArray(DEFAULT_PROJECTS) && DEFAULT_PROJECTS.length > 0) {
       return DEFAULT_PROJECTS.map((item, idx) => normalizeProjectPayload(item, idx));

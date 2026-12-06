@@ -31,7 +31,8 @@ export default function AntiBotCaptcha({
   onAnswerChange,
   onCaptchaChange,
   disabled = false,
-  error = false
+  error = false,
+  onEnterSubmit
 }) {
   const [internalCaptcha, setInternalCaptcha] = useState(() => generateMathCaptcha());
 
@@ -152,6 +153,12 @@ export default function AntiBotCaptcha({
             disabled={disabled}
             value={inputValue}
             onChange={handleInputChange}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && typeof onEnterSubmit === 'function') {
+                e.preventDefault();
+                onEnterSubmit();
+              }
+            }}
             placeholder="計算結果"
             aria-label="輸入防機器人計算結果"
             className={`w-full px-3 py-2.5 rounded-xl text-center text-sm font-mono font-bold bg-white/80 dark:bg-slate-900/80 border ${

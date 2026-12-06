@@ -282,18 +282,18 @@ export default function StudioPulseSection({
       id="studio-pulse"
       key={`pulse-wave-${entranceWaveKey}`}
       aria-label="工作室動態看板與版本日誌"
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 theme-stagger-pulse"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 narrow-compact-px theme-stagger-pulse"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* 左欄：Studio Pulse 工作室動態與版本日誌時間軸 */}
         <div
           style={{ animationDelay: '220ms' }}
-          className={`${isAdmin ? 'lg:col-span-7' : 'lg:col-span-12'} bento-glass-card bento-wave-reveal p-6 sm:p-8`}
+          className={`${isAdmin ? 'lg:col-span-7' : 'lg:col-span-12'} min-w-0 overflow-hidden bento-glass-card bento-wave-reveal p-5 sm:p-8`}
         >
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-            <div className="flex items-center gap-3">
-              <SquircleIconBadge name="history" size="md" />
-              <div>
+            <div className="flex items-center gap-3 min-w-0">
+              <SquircleIconBadge name="history" size="md" className="shrink-0" />
+              <div className="min-w-0">
                 <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
                   工作室動態與版本日誌
                 </h2>
@@ -304,11 +304,11 @@ export default function StudioPulseSection({
             </div>
 
             {isAdmin && (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={() => setIsAdding((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full btn-sky-primary text-xs font-semibold"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full btn-sky-primary text-xs font-semibold whitespace-nowrap"
                 >
                   <LucideIcon name={isAdding ? 'x' : 'plus'} size={14} />
                   <span>{isAdding ? '取消新增' : '發布新動態'}</span>
@@ -368,7 +368,7 @@ export default function StudioPulseSection({
           {/* 時間軸列表 */}
           <div className="relative pl-6 border-l-2 border-sky-400/35 space-y-6">
             {changelog.map((item) => (
-              <div key={item.id} className="relative group">
+              <div key={item.id} className="relative group min-w-0">
                 <span className="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-sky-100 dark:bg-slate-900 border-2 border-sky-400 flex items-center justify-center">
                   <span className="w-1.5 h-1.5 rounded-full bg-sky-500" />
                 </span>
@@ -402,11 +402,11 @@ export default function StudioPulseSection({
                   <LucideIcon
                     name={item.icon || 'git-commit-horizontal'}
                     size={15}
-                    className="text-sky-500"
+                    className="text-sky-500 shrink-0"
                   />
-                  <span>{item.title}</span>
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{item.title}</span>
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed [overflow-wrap:anywhere]">
                   {item.summary}
                 </p>
               </div>
@@ -416,18 +416,18 @@ export default function StudioPulseSection({
 
         {/* 右欄：僅管理員視角顯示「資安防禦與反 AI 監控面板」與「子專案快速接入指南」 */}
         {isAdmin && (
-          <div className="lg:col-span-5 flex flex-col gap-6">
+          <div className="lg:col-span-5 flex flex-col gap-6 min-w-0">
             {/* 資安防禦與反 AI 監控面板 */}
             <div
               data-testid="security-monitor-panel"
               style={{ animationDelay: '260ms' }}
-              className="bento-glass-card bento-wave-reveal p-5 sm:p-6 border border-sky-400/40 space-y-4"
+              className="bento-glass-card bento-wave-reveal p-4 sm:p-6 border border-sky-400/40 space-y-4 min-w-0 overflow-hidden"
             >
               {/* 頂部標題與 SOC 運作狀態 */}
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <SquircleIconBadge name="shield-check" size="md" />
-                  <div>
+              <div className="flex flex-wrap items-start justify-between gap-2.5">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <SquircleIconBadge name="shield-check" size="md" className="shrink-0" />
+                  <div className="min-w-0">
                     <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
                       資安防禦與反 AI 監控面板
                     </h2>
@@ -436,42 +436,42 @@ export default function StudioPulseSection({
                     </p>
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/30">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/30 whitespace-nowrap shrink-0">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                   <span>SOC 監控運作中</span>
                 </span>
               </div>
 
               {/* 即時防護與誘捕計數卡片 */}
-              <div className="grid grid-cols-2 gap-3 p-3.5 rounded-2xl bg-sky-50/60 dark:bg-slate-900/60 border border-sky-400/25">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-600 dark:text-sky-300">
-                    <LucideIcon name="zap" size={20} />
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3 p-3 sm:p-3.5 rounded-2xl bg-sky-50/60 dark:bg-slate-900/60 border border-sky-400/25">
+                <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-600 dark:text-sky-300 shrink-0">
+                    <LucideIcon name="zap" size={18} />
                   </div>
-                  <div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                  <div className="min-w-0">
+                    <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium truncate">
                       累計防護攔截
                     </div>
                     <div
                       data-testid="security-intercept-count"
-                      className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white"
+                      className="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white whitespace-nowrap"
                     >
                       {securityMetrics.interceptCount} 次
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-600 dark:text-amber-300">
-                    <LucideIcon name="circle-alert" size={20} />
+                <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-600 dark:text-amber-300 shrink-0">
+                    <LucideIcon name="circle-alert" size={18} />
                   </div>
-                  <div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                  <div className="min-w-0">
+                    <div className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium truncate">
                       AI 誘捕命中
                     </div>
                     <div
                       data-testid="security-honeypot-count"
-                      className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white"
+                      className="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white whitespace-nowrap"
                     >
                       {securityMetrics.honeypotCount} 次
                     </div>
@@ -480,13 +480,13 @@ export default function StudioPulseSection({
               </div>
 
               {/* 5 大清查面向導覽籤 */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs font-bold text-slate-700 dark:text-slate-300 px-0.5">
-                  <span className="flex items-center gap-1.5">
-                    <LucideIcon name="layers" size={13} className="text-sky-500" />
-                    <span>5 大資安事故清查面向</span>
+              <div className="space-y-2 min-w-0">
+                <div className="flex items-center justify-between gap-2 text-xs font-bold text-slate-700 dark:text-slate-300 px-0.5">
+                  <span className="flex items-center gap-1.5 min-w-0 truncate">
+                    <LucideIcon name="layers" size={13} className="text-sky-500 shrink-0" />
+                    <span className="truncate">5 大資安事故清查面向</span>
                   </span>
-                  <span className="text-[11px] font-mono text-sky-600 dark:text-sky-400">
+                  <span className="text-[11px] font-mono text-sky-600 dark:text-sky-400 whitespace-nowrap shrink-0">
                     14 項威脅指標
                   </span>
                 </div>
@@ -502,7 +502,7 @@ export default function StudioPulseSection({
                           setSelectedDomainId(domain.id);
                           setExpandedAuditItem(null);
                         }}
-                        className={`py-2 px-1 rounded-xl transition-all flex flex-col items-center justify-center gap-1 ${
+                        className={`py-2 px-1 rounded-xl transition-all flex flex-col items-center justify-center gap-1 min-w-0 ${
                           isSelected
                             ? 'bg-sky-500 text-white font-bold shadow-sm'
                             : 'text-slate-600 dark:text-slate-300 hover:text-sky-600 hover:bg-sky-100/50 dark:hover:bg-slate-800/50 text-[11px]'
@@ -526,49 +526,49 @@ export default function StudioPulseSection({
                   SECURITY_AUDIT_DOMAINS[0];
 
                 return (
-                  <div className="rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-sky-400/25 p-3.5 space-y-3">
-                    <div className="flex items-center justify-between gap-2 pb-2 border-b border-sky-400/15">
-                      <div className="flex items-center gap-2">
-                        <SquircleIconBadge name={currentDomain.icon} size="sm" iconSize={14} />
-                        <div>
+                  <div className="rounded-2xl bg-white/80 dark:bg-slate-900/80 border border-sky-400/25 p-3 sm:p-3.5 space-y-3 min-w-0 overflow-hidden">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-sky-400/15">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <SquircleIconBadge name={currentDomain.icon} size="sm" iconSize={14} className="shrink-0" />
+                        <div className="min-w-0">
                           <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">
                             {currentDomain.title}
                           </h3>
-                          <span className="text-[10px] font-mono text-slate-400">
+                          <span className="block text-[10px] font-mono text-slate-400 [overflow-wrap:anywhere]">
                             {currentDomain.subtitle}
                           </span>
                         </div>
                       </div>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-400/25">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-400/25 whitespace-nowrap shrink-0">
                         {currentDomain.badge}
                       </span>
                     </div>
 
-                    <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed bg-sky-50/50 dark:bg-slate-950/40 p-2 rounded-xl border border-sky-400/15">
+                    <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed bg-sky-50/50 dark:bg-slate-950/40 p-2 rounded-xl border border-sky-400/15 [overflow-wrap:anywhere]">
                       <span className="font-bold text-sky-700 dark:text-sky-300">威脅情境：</span>
                       {currentDomain.description}
                     </p>
 
                     {/* 該面向下的檢驗細項 */}
-                    <div className="space-y-2">
+                    <div className="space-y-2 min-w-0">
                       {currentDomain.items.map((item) => {
                         const isExpanded = expandedAuditItem === item.id;
                         return (
                           <div
                             key={item.id}
-                            className="p-2.5 rounded-xl bg-slate-50/90 dark:bg-slate-800/70 border border-sky-400/20 text-xs space-y-2"
+                            className="p-2.5 rounded-xl bg-slate-50/90 dark:bg-slate-800/70 border border-sky-400/20 text-xs space-y-2 min-w-0 overflow-hidden"
                           >
                             <div className="flex items-start justify-between gap-2">
                               <div className="flex-1 min-w-0">
                                 <div className="flex items-center gap-1.5 flex-wrap">
-                                  <span className="font-bold text-slate-900 dark:text-white">
+                                  <span className="font-bold text-slate-900 dark:text-white [overflow-wrap:anywhere]">
                                     {item.name}
                                   </span>
-                                  <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/30">
+                                  <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-400/30 whitespace-nowrap shrink-0">
                                     {item.statusText}
                                   </span>
                                 </div>
-                                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">
+                                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2 [overflow-wrap:anywhere]">
                                   {item.checkpoints}
                                 </p>
                               </div>
@@ -588,39 +588,39 @@ export default function StudioPulseSection({
                             </div>
 
                             {/* 清查標的標籤 */}
-                            <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                            <div className="text-[10px] text-slate-500 dark:text-slate-400 min-w-0 [overflow-wrap:anywhere]">
                               <span className="font-semibold text-slate-700 dark:text-slate-300">
                                 標的：
                               </span>
-                              <span className="font-mono text-sky-600 dark:text-sky-400">
+                              <span className="font-mono text-sky-600 dark:text-sky-400 [overflow-wrap:anywhere]">
                                 {item.target}
                               </span>
                             </div>
 
                             {/* 展開之排查指令與 Audit Log */}
                             {isExpanded && (
-                              <div className="pt-2 border-t border-sky-400/15 space-y-2 animate-fadeIn">
-                                <div className="p-2 rounded-lg bg-slate-950 text-slate-300 text-[10px] font-mono space-y-1">
+                              <div className="pt-2 border-t border-sky-400/15 space-y-2 animate-fadeIn min-w-0">
+                                <div className="p-2 rounded-lg bg-slate-950 text-slate-300 text-[10px] font-mono space-y-1 overflow-x-auto">
                                   <div className="text-sky-400 font-bold mb-1 flex items-center gap-1">
                                     <LucideIcon name="activity" size={10} />
                                     <span>SOC 稽核紀錄 (Audit Log)</span>
                                   </div>
                                   {item.sampleLogs.map((log, lIdx) => (
-                                    <div key={lIdx} className="truncate">
+                                    <div key={lIdx} className="[overflow-wrap:anywhere]">
                                       <span className="text-emerald-400 mr-1">›</span>
                                       {log}
                                     </div>
                                   ))}
                                 </div>
 
-                                <div className="flex items-center justify-between gap-2 p-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-sky-400/15 text-[10px]">
-                                  <span className="font-mono truncate text-slate-700 dark:text-slate-300">
+                                <div className="flex items-center justify-between gap-2 p-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-sky-400/15 text-[10px] min-w-0">
+                                  <span className="font-mono min-w-0 flex-1 [overflow-wrap:anywhere] text-slate-700 dark:text-slate-300">
                                     {item.queryCmd}
                                   </span>
                                   <button
                                     type="button"
                                     onClick={() => handleCopyAuditCmd(item.id, item.queryCmd)}
-                                    className="px-2 py-0.5 rounded btn-sky-primary font-semibold shrink-0"
+                                    className="px-2 py-0.5 rounded btn-sky-primary font-semibold shrink-0 whitespace-nowrap"
                                   >
                                     {copiedAuditCmdId === item.id ? '已複製' : '複製指令'}
                                   </button>

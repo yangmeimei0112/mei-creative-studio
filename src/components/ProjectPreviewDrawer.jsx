@@ -52,7 +52,7 @@ export default function ProjectPreviewDrawer({
         </div>
 
         {/* 抽屜頂部標題與操作列 */}
-        <div className="px-3.5 sm:px-5 py-3 sm:py-4 border-b border-sky-400/20 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 shrink-0">
+        <div className="px-3.5 sm:px-5 py-3 sm:py-4 landscape-compact-drawer-header border-b border-sky-400/20 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 shrink-0">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
             <SquircleIconBadge name={project.icon || categoryMeta.icon} size="md" className="shrink-0" />
             <div className="min-w-0 flex-1">
@@ -106,7 +106,7 @@ export default function ProjectPreviewDrawer({
         </div>
 
         {/* 抽屜功能分頁與電腦/摺疊平板/手機視角切換器 */}
-        <div className="px-3.5 sm:px-5 py-2 sm:py-2.5 bg-sky-50/80 dark:bg-slate-950/60 border-b border-sky-400/20 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div className="px-3.5 sm:px-5 py-2 sm:py-2.5 landscape-compact-drawer-toolbar bg-sky-50/80 dark:bg-slate-950/60 border-b border-sky-400/20 flex flex-wrap items-center justify-between gap-2 shrink-0">
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full">
             {[
               { id: 'sandbox', label: '互動沙盒預覽', icon: 'panel-right-open' },
@@ -172,17 +172,17 @@ export default function ProjectPreviewDrawer({
         </div>
 
         {/* 抽屜主內容區 */}
-        <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom,1.5rem))] bg-sky-50/40 dark:bg-slate-950/40 flex flex-col">
+        <div className="flex-1 min-h-0 overflow-y-auto p-3.5 sm:p-6 pb-[max(1.5rem,env(safe-area-inset-bottom,1.5rem))] landscape-compact-drawer-body bg-sky-50/40 dark:bg-slate-950/40 flex flex-col">
           {activeTab === 'sandbox' && (
-            <div className="flex-1 flex flex-col items-center justify-center min-h-[260px] sm:min-h-[420px] landscape-compact-sandbox">
+            <div className="flex-1 min-h-0 flex flex-col items-center justify-center min-h-[260px] sm:min-h-[420px] landscape-compact-sandbox">
               <div
                 data-testid="sandbox-viewport-frame"
                 data-viewport-mode={viewportMode}
                 className={`transition-all duration-300 bg-white dark:bg-slate-900 border-2 border-sky-400/35 shadow-xl overflow-hidden flex flex-col ${
                   viewportMode === 'mobile'
-                    ? 'w-full max-w-[375px] aspect-[9/16] max-h-[calc(90dvh-13rem)] sm:h-[640px] rounded-[28px] sm:rounded-[36px] border-4 border-slate-800 dark:border-slate-700'
+                    ? 'w-auto max-w-[min(100%,375px)] h-[min(640px,calc(90dvh-13rem))] aspect-[9/16] landscape-compact-frame-mobile rounded-[28px] sm:rounded-[36px] border-4 border-slate-800 dark:border-slate-700'
                     : viewportMode === 'foldable'
-                      ? 'w-full max-w-[680px] aspect-[4/3] max-h-[calc(90dvh-13rem)] sm:h-[520px] rounded-[24px] sm:rounded-[28px] border-4 border-slate-800 dark:border-slate-700'
+                      ? 'w-auto max-w-[min(100%,680px)] h-[min(520px,calc(90dvh-13rem))] aspect-[4/3] landscape-compact-frame-foldable rounded-[24px] sm:rounded-[28px] border-4 border-slate-800 dark:border-slate-700'
                       : 'w-full h-full min-h-[260px] sm:min-h-[460px] rounded-2xl'
                 }`}
               >
@@ -212,8 +212,8 @@ export default function ProjectPreviewDrawer({
                   loading="lazy"
                 />
               </div>
-              <p className="mt-3 text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                <LucideIcon name="info" size={13} className="text-sky-500" />
+              <p className="mt-3 landscape-compact-drawer-hint text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                <LucideIcon name="info" size={13} className="text-sky-500 shrink-0" />
                 <span>
                   若目標外部網站限制 iframe 嵌入，可點擊右上角「全螢幕開啟」或使用「QR-code」。
                 </span>

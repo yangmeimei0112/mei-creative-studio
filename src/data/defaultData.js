@@ -3,6 +3,8 @@
  * 全站 100% 採用 Lucide 圖示名稱，嚴禁使用任何 Emoji
  */
 
+import staticCatalog from '../../data/projects.json' with { type: 'json' };
+
 export const STUDIO_CONFIG = {
   studioNameZh: '咩創意工作室',
   studioNameEn: 'Mei Creative Studio',
@@ -98,17 +100,22 @@ export const PROJECT_STATUS_META = {
   }
 };
 
-export const DEFAULT_PROJECTS = [];
+export const DEFAULT_PROJECTS = Array.isArray(staticCatalog?.projects)
+  ? staticCatalog.projects
+  : [];
 
-export const DEFAULT_CHANGELOG = [
-  {
-    id: 'pulse-2026-11-10',
-    version: 'v1.0.0',
-    date: '2026-11-10',
-    title: '咩創意工作室專案平台正式上線',
-    category: '官方動態',
-    icon: 'sparkles',
-    summary:
-      '整合工作室旗下各項數位工具與創意專案，支援線上互動預覽、連線狀態即時檢測與行動裝置掃碼功能。'
-  }
-];
+export const DEFAULT_CHANGELOG =
+  Array.isArray(staticCatalog?.changelog) && staticCatalog.changelog.length > 0
+    ? staticCatalog.changelog
+    : [
+        {
+          id: 'pulse-2026-11-10',
+          version: 'v1.0.0',
+          date: '2026-11-10',
+          title: '咩創意工作室專案平台正式上線',
+          category: '官方動態',
+          icon: 'sparkles',
+          summary:
+            '整合工作室旗下各項數位工具與創意專案，支援線上互動預覽、連線狀態即時檢測與行動裝置掃碼功能。'
+        }
+      ];

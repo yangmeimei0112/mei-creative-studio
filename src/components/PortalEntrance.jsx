@@ -51,6 +51,15 @@ export default function PortalEntrance({
       onStageChangeRef.current('gathering');
     }
 
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      finishEntrance();
+      return undefined;
+    }
+
     const previousOverflow =
       typeof document !== 'undefined' ? document.body.style.overflow : '';
     if (typeof document !== 'undefined') {
