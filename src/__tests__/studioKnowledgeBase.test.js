@@ -16,7 +16,7 @@ describe('工作室領域知識庫 (studioKnowledgeBase) 規格與提示詞生�
       expect(brand.nameEn).toBe('Mei Creative Studio');
       expect(brand.tagline).toBe('創意無限∞咩有極限');
       expect(brand.themeColor).toBe('#38BDF8');
-      expect(brand.version).toBe('v1.1.2');
+      expect(brand.version).toBe('v1.1.3');
       expect(brand.logoConcept).toContain('Mei Flow');
       expect(brand.logoConcept).toContain('M 字時光律動');
       expect(brand.logoConcept).not.toContain('星芒徽章');

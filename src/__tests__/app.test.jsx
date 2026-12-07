@@ -166,7 +166,7 @@ describe('咩創意工作室 Mei Creative Studio — 跨平台導引大廳完整
     // 品牌名稱與統一品牌 Logo 正確渲染，且不顯示內部設計規格註解或技術標籤（含自動清理舊版快取）
     expect(screen.getAllByText('咩創意工作室').length).toBeGreaterThan(0);
     expect(screen.getAllByTestId('studio-brand-logo').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('v1.1.2').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('v1.1.3').length).toBeGreaterThan(0);
     const taglineEls = screen.getAllByText('創意無限∞咩有極限');
     const taglineEl =
       taglineEls.find((el) => el.classList.contains('studio-tagline-justify')) ||
