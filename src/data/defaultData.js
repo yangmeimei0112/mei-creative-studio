@@ -11,7 +11,7 @@ export const STUDIO_CONFIG = {
   tagline: '創意無限∞咩有極限',
   description: '創意無限∞咩有極限',
   themeColor: '#38BDF8',
-  version: 'v1.1.1',
+  version: 'v1.1.2',
   defaultAdminPin: 'mei888'
 };
 
