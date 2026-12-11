@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mei-studio-hub-v2';
+const CACHE_NAME = 'mei-studio-hub-v3';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
@@ -24,6 +24,10 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  // 僅處理同源靜態資源；跨網域（字型、Supabase、圖片）與 /api/ 交由瀏覽器原生處理
+  const requestUrl = new URL(event.request.url);
+  if (requestUrl.origin !== self.location.origin) return;
+  if (requestUrl.pathname.startsWith('/api/')) return;
   event.respondWith(
     fetch(event.request).catch(() => caches.match(event.request))
   );
