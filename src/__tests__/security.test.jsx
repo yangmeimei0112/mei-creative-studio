@@ -353,7 +353,18 @@ describe('咩創意工作室 資安防禦網與反 AI 誘捕系統深度驗證',
     expect(headersMap['Strict-Transport-Security']).toContain('max-age=63072000');
     expect(headersMap['Referrer-Policy']).toBe('strict-origin-when-cross-origin');
     expect(headersMap['Permissions-Policy']).toContain('camera=()');
-    expect(headersMap['Content-Security-Policy']).toContain("default-src 'self'");
+    expect(headersMap['Cross-Origin-Opener-Policy']).toBe('same-origin-allow-popups');
+    const appCspRule = vercelConfig.headers.find((h) =>
+      h.source.startsWith('/((?!demo-subproject')
+    );
+    expect(appCspRule).toBeDefined();
+    const appCsp = appCspRule.headers.find(
+      (item) => item.key === 'Content-Security-Policy'
+    ).value;
+    expect(appCsp).toContain("default-src 'self'");
+    expect(appCsp).toContain("script-src 'self';");
+    expect(appCsp).not.toContain('unsafe-eval');
+    expect(appCsp).toContain("object-src 'none'");
 
     // 檢核 public/robots.txt
     const robotsTxt = fs.readFileSync(path.resolve('public/robots.txt'), 'utf-8');

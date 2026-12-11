@@ -76,8 +76,9 @@ test('1. 品牌配置、三大預設分類與 48 款 Lucide 圖示挑選器驗�
   assert.equal(pkg.version, '1.1.3');
 
   const swContent = fs.readFileSync(path.resolve('public/sw.js'), 'utf-8');
-  assert.equal(swContent.includes('mei-studio-hub-v2'), true);
+  assert.equal(swContent.includes('mei-studio-hub-v3'), true);
   assert.equal(swContent.includes('mei-studio-hub-v1'), false);
+  assert.equal(swContent.includes('mei-studio-hub-v2'), false);
 
   const projectsJson = JSON.parse(fs.readFileSync(path.resolve('data/projects.json'), 'utf-8'));
   assert.equal(
@@ -682,7 +683,14 @@ test('7. 資安防禦網與反 AI 誘捕系統 (Salted SHA-256、防爆破冷卻
   assert.ok(hMap['Strict-Transport-Security'].includes('max-age=63072000'));
   assert.equal(hMap['Referrer-Policy'], 'strict-origin-when-cross-origin');
   assert.ok(hMap['Permissions-Policy'].includes('camera=()'));
-  assert.ok(hMap['Content-Security-Policy'].includes("default-src 'self'"));
+  assert.ok(hMap['Cross-Origin-Opener-Policy'] === 'same-origin-allow-popups');
+  const appCspRule = vercelCfg.headers.find((h) => h.source.startsWith('/((?!demo-subproject'));
+  assert.ok(appCspRule, 'vercel.json 必須包含主應用專屬嚴格 CSP 規則');
+  const appCsp = appCspRule.headers.find((h) => h.key === 'Content-Security-Policy').value;
+  assert.ok(appCsp.includes("default-src 'self'"));
+  assert.ok(appCsp.includes("script-src 'self';"));
+  assert.ok(!appCsp.includes('unsafe-eval'));
+  assert.ok(appCsp.includes("object-src 'none'"));
 
   const robots = fs.readFileSync(path.resolve('public/robots.txt'), 'utf-8');
   assert.ok(robots.includes('User-agent: GPTBot'));
