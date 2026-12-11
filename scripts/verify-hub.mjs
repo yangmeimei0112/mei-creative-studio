@@ -69,11 +69,11 @@ test('1. 品牌配置、三大預設分類與 48 款 Lucide 圖示挑選器驗�
   assert.equal(STUDIO_CONFIG.studioNameZh, '咩創意工作室');
   assert.equal(STUDIO_CONFIG.studioNameEn, 'Mei Creative Studio');
   assert.equal(STUDIO_CONFIG.themeColor, '#38BDF8');
-  assert.equal(STUDIO_CONFIG.version, 'v1.1.3');
+  assert.equal(STUDIO_CONFIG.version, 'v1.1.4');
   assert.equal(STUDIO_CONFIG.defaultAdminPin, 'mei888');
 
   const pkg = JSON.parse(fs.readFileSync(path.resolve('package.json'), 'utf-8'));
-  assert.equal(pkg.version, '1.1.3');
+  assert.equal(pkg.version, '1.1.4');
 
   const swContent = fs.readFileSync(path.resolve('public/sw.js'), 'utf-8');
   assert.equal(swContent.includes('mei-studio-hub-v3'), true);
@@ -83,9 +83,9 @@ test('1. 品牌配置、三大預設分類與 48 款 Lucide 圖示挑選器驗�
   const projectsJson = JSON.parse(fs.readFileSync(path.resolve('data/projects.json'), 'utf-8'));
   assert.equal(
     Array.isArray(projectsJson.changelog) &&
-      projectsJson.changelog.some((item) => item.version === 'v1.1.3'),
+      projectsJson.changelog.some((item) => item.version === 'v1.1.4'),
     true,
-    'data/projects.json 必須包含 v1.1.3 更新日誌'
+    'data/projects.json 必須包含 v1.1.4 更新日誌'
   );
 
   const catIds = PROJECT_CATEGORIES.map((c) => c.id);
