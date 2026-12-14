@@ -33,6 +33,9 @@ updates:
       # lucide-react 0.x 跨升 v1 屬大版本變更，涉及圖示匯出與屬性規格變動，由人工檢驗後統一升級
       - dependency-name: "lucide-react"
         update-types: ["version-update:semver-major"]
+      # @testing-library/jest-dom v8 要求 vitest >=5 <6 與現行 Vitest 4 衝突，且 @testing-library/react 須隨 React 大版同步遷移
+      - dependency-name: "@testing-library/*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
