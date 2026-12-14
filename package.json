@@ -13,7 +13,7 @@
     "test:e2e": "vitest run src/__tests__/e2e_requirements/"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.111.0",
+    "@supabase/supabase-js": "^2.120.0",
     "lucide-react": "^0.468.0",
     "qrcode.react": "^4.2.0",
     "react": "^18.3.1",
