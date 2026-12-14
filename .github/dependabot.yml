@@ -11,6 +11,28 @@ updates:
     labels:
       - "dependencies"
       - "security"
+    ignore:
+      # Vite 6 與 @vitejs/plugin-react 4、Vitest 4 綁定相容區間，避免單獨跨大版跳升引發 ERESOLVE
+      - dependency-name: "@vitejs/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "vite"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "vitest"
+        update-types: ["version-update:semver-major"]
+      # React 18 主程式與 DOM 渲染器須同步規劃遷移，避免單獨升至 v19 引發 peer dependency 衝突
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]
+      # jsdom 跨大版容易影響 Vitest 測試環境 Web API 相容性，由人工批次驗證升級
+      - dependency-name: "jsdom"
+        update-types: ["version-update:semver-major"]
+      # Tailwind CSS 3 使用傳統 PostCSS 外掛架構，跨升 v4 屬破壞性架構遷移
+      - dependency-name: "tailwindcss"
+        update-types: ["version-update:semver-major"]
+      # lucide-react 0.x 跨升 v1 屬大版本變更，涉及圖示匯出與屬性規格變動，由人工檢驗後統一升級
+      - dependency-name: "lucide-react"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
